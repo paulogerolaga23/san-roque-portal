@@ -1,0 +1,155 @@
+import React, { useState, useEffect } from 'react';
+import { saveAs } from 'file-saver';
+import PizZip from 'pizzip';
+import Docxtemplater from 'docxtemplater';
+import QRCode from 'qrcode';
+import ImageModule from "docxtemplater-image-module-free";
+
+
+const EditDocxWithDocxtemplater = () => {
+  const [replacementWord, setReplacementWord] = useState('');
+  const [age, setAge] = useState('');
+  const [currentDate, setCurrentDate] = useState('');
+  const [qrValue, setQrValue] = useState('');
+  const [qrSvg, setQrSvg] = useState('');
+
+  useEffect(() => {
+    // Ensure this code runs only in the browser
+    if (typeof window !== 'undefined') {
+      const date = new Date();
+      const formattedDate = `${date.getDate()} ${date.toLocaleString('default', { month: 'long' })} ${date.getFullYear()}`;
+      setCurrentDate(formattedDate);
+
+      const uniqueId = `Certificate Validation ID-${Date.now()}`;
+      setQrValue(uniqueId);
+
+      // Generate the QR Code in SVG format
+      QRCode.toString(uniqueId, { type: 'svg', width: 128, height: 128 }, (error, svg) => {
+        if (error) {
+          console.error('QR Code generation error:', error);
+        } else {
+          setQrSvg(svg); // Set the SVG string for QR code
+        }
+      });
+    }
+  }, []);
+
+  const formatDay = (day) => {
+    if (day >= 11 && day <= 13) {
+      return `${day}th`;
+    }
+    const lastDigit = day % 10;
+    switch (lastDigit) {
+      case 1:
+        return `${day}st`;
+      case 2:
+        return `${day}nd`;
+      case 3:
+        return `${day}rd`;
+      default:
+        return `${day}th`;
+    }
+  };
+
+  const today = new Date();
+  const formattedDay = formatDay(today.getDate());
+  const month = today.toLocaleString('default', { month: 'long' });
+  const year = today.getFullYear();
+
+ 
+
+const handleEditDocx = async () => {
+  try {
+    const response = await fetch("/Template/indigency.docx");
+    if (!response.ok) {
+      throw new Error("Failed to fetch the document.");
+    }
+
+    const arrayBuffer = await response.arrayBuffer();
+    const zip = new PizZip(arrayBuffer);
+
+    const imageModule = new ImageModule({
+      centered: true, // Center the image in its container
+      getImage(tag) {
+        if (tag === "QRCode") {
+          const svgString = qrSvg; // Use the QR code SVG from state
+          return Buffer.from(svgString, "utf-8"); // Convert the SVG string to a Buffer
+        }
+        return null;
+      },
+      getSize(tag) {
+        if (tag === "QRCode") {
+          return [150, 150]; // Size in pixels for the QR code
+        }
+        return [0, 0];
+      },
+    });
+
+    const doc = new Docxtemplater(zip, { modules: [imageModule] });
+
+    // Data to replace in the template
+    doc.render({
+      Name: replacementWord,
+      Age: age,
+      Day: formattedDay,
+      Month: month,
+      Year: year,
+    });
+
+    const blob = doc.getZip().generate({
+      type: "blob",
+      mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    });
+
+    saveAs(blob, "Certificate of Indigency.docx");
+  } catch (error) {
+    console.error("Error processing the .docx file:", error);
+    alert("Failed to process the document.");
+  }
+};
+
+
+  return (
+    <div className="p-4">
+      <h1 className="text-lg font-bold mb-2">Edit an Existing .docx Template</h1>
+
+      <div className="mb-4">
+        <label className="block mb-1">Replacement Word for "Name":</label>
+        <input
+          type="text"
+          value={replacementWord}
+          onChange={(e) => setReplacementWord(e.target.value)}
+          className="border p-2 rounded w-full"
+        />
+      </div>
+
+      <div className="mb-4">
+        <label className="block mb-1">Replacement for "Age":</label>
+        <input
+          type="number"
+          value={age}
+          onChange={(e) => setAge(e.target.value)}
+          className="border p-2 rounded w-full"
+        />
+      </div>
+
+      <button
+        onClick={handleEditDocx}
+        className="bg-blue-500 text-white px-4 py-2 rounded"
+      >
+        Edit and Download File
+      </button>
+
+      <div className="qr-code mt-10">
+        {/* Show the QR Code */}
+        {qrSvg ? (
+          <div dangerouslySetInnerHTML={{ __html: qrSvg }} />
+        ) : (
+          <p>Generating QR Code...</p>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default EditDocxWithDocxtemplater;

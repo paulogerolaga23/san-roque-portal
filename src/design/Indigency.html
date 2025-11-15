@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of Indigency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+            }
+            body {
+                margin: 0;
+            }
+        }
+
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="bg-white mx-auto border shadow-lg relative flex" style="width: 210mm; height: 297mm;">
+        <!-- Sidebar -->
+        <div class="w-1/3 border-r-2 border-gray-300 p-6">
+            <h2 class="font-bold uppercase text-green-700 mb-6 text-center">Barangay Officials:</h2>
+            <div class="mb-6">
+                <img src="../assets/captain.png" alt="Barangay Captain" class="w-32 h-32 rounded-full mx-auto mb-4">
+                <p class="text-center font-bold">Hon. Javier C. Hizon Jr.</p>
+                <p class="text-center text-sm">Barangay Captain</p>
+            </div>
+            <div class="text-sm space-y-4">
+                <p><span class="font-bold">RYAN P. GONZALES</span><br>(Committee on Education)</p>
+                <p><span class="font-bold">MANUEL C. GOMEZ</span><br>(Committee on Appropriation)</p>
+                <p><span class="font-bold">FERNAN P. LAO</span><br>(Committee on Health)</p>
+                <p><span class="font-bold">MICHAEL G. CUERDO</span><br>(Committee on Environment)</p>
+                <p><span class="font-bold">PRUDENCIO D. GONZALES</span><br>(Committee on Infrastructure/Public Works)</p>
+                <p><span class="font-bold">RENEL M. LISING</span><br>(Committee on Agriculture)</p>
+                <p><span class="font-bold">HOMER C. TOLENTINO</span><br>(Committee on Peace and Order)</p>
+                <p><span class="font-bold">VANESSA MAE T. QUIAMBAO</span><br>(Committee on Sports)</p>
+                <p><span class="font-bold">LOLITA L. ROSERO</span><br>Barangay Treasurer</p>
+                <p><span class="font-bold">EDGARDO V. MANALANG</span><br>Barangay Secretary</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="w-2/3 p-10 relative">
+            <!-- Watermark -->
+            <img src="../assets/logo.jpg" alt="Watermark" class="watermark w-[400px] h-[400px]">
+
+            <div class="content">
+                <!-- Header Section -->
+                <div class="text-center mb-8">
+                    <h1 class="text-xl font-bold uppercase">Republic of the Philippines</h1>
+                    <h2 class="text-lg">Province of Pampanga</h2>
+                    <h3 class="text-lg">Municipality of Mexico</h3>
+                    <h4 class="text-lg font-semibold">Barangay Parian</h4>
+                </div>
+
+                <h2 class="text-center text-2xl font-bold underline mb-10">Certificate of Indigency</h2>
+
+                <!-- Main Body -->
+                <p class="text-justify mb-6">
+                    <span class="font-bold">TO WHOM IT MAY CONCERN:</span>
+                </p>
+                <p class="text-justify mb-6 leading-relaxed">
+                    THIS IS TO CERTIFY that, <span class="font-semibold">Rosemary Perez Gonzales</span>, 41 years of age, is a bonafide resident of Barangay Parian, Mexico, Pampanga.
+                </p>
+                <p class="text-justify mb-6 leading-relaxed">
+                    IT IS FURTHER CERTIFIED that the above-named person, who is known to the undersigned, is a person of good moral character, a law-abiding citizen, and has no criminal record in this barangay as of this date. They are considered one of the INDIGENT members of our community.
+                </p>
+                <p class="text-justify mb-6 leading-relaxed">
+                    This certification is being issued upon the request of the above-named person for Medical/Financial Assistance and for whatever legal purpose it may serve their best interest.
+                </p>
+                <p class="text-justify mb-10 leading-relaxed">
+                    DONE AND ISSUED this <span class="font-semibold">14th day of November 2024</span> at Barangay Parian, Municipality of Mexico, Province of Pampanga, Philippines.
+                </p>
+
+                <!-- Signature -->
+                <div class="mt-10 text-right">
+                    <p class="font-bold">Hon. Javier C. Hizon Jr.</p>
+                    <p class="text-sm">Barangay Captain</p>
+                </div>
+
+                <!-- Footer -->
+                <div class="mt-10 text-center text-sm italic">
+                    <p>“Malinis at Tapat na Serbisyo”</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

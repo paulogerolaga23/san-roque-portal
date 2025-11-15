@@ -1,0 +1,149 @@
+import React, { useState, useEffect } from 'react';
+import logo from '../assets/logo.png';
+import './BarangayClearance.css'; 
+
+const BarangayClearance = () => {
+  const [activeTab, setActiveTab] = useState('document');
+  const [name, setName] = useState('Insert Name');
+  const [isEditing, setIsEditing] = useState(false);
+  const [currentDate, setCurrentDate] = useState('');
+
+  useEffect(() => {
+    const date = new Date();
+    const formattedDate = `${date.getDate()} ${date.toLocaleString('default', { month: 'long' })} ${date.getFullYear()}`;
+    setCurrentDate(formattedDate); 
+  }, []);
+
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
+  };
+
+  const handleNameClick = () => {
+    setIsEditing(true);
+  };
+
+  const handleNameChange = (e) => {
+    setName(e.target.value);
+  };
+
+  const handleBlur = () => {
+   
+    if (name.trim() === '') {
+      alert('Name field cannot be empty. Please enter a name.');
+      setName('Insert Name');
+    }
+    setIsEditing(false);
+  };
+
+  const handlePrint = () => {
+    window.print(); 
+  };
+
+  return (
+    <div className="flex justify-center items-center h-auto mt-6 bg-gray-100">
+      <div className="w-full max-w-2xl p-5 bg-white shadow-lg rounded">
+        <h1 className="text-2xl font-bold mb-6 text-center">Barangay Clearance</h1>
+
+        {/* Tabs */}
+        <div className="flex mb-6 border-b justify-center">
+          <button
+            onClick={() => handleTabChange('document')}
+            className={`px-4 py-2 font-semibold ${
+              activeTab === 'document' ? 'border-b-2 border-blue-500 text-blue-500' : 'text-gray-600'
+            }`}
+          >
+            Sample Document
+          </button>
+          <button
+            onClick={() => handleTabChange('form')}
+            className={`px-4 py-2 font-semibold ${
+              activeTab === 'form' ? 'border-b-2 border-blue-500 text-blue-500' : 'text-gray-600'
+            }`}
+          >
+            Request Form
+          </button>
+        </div>
+
+        {/* Sample Document Tab */}
+        {activeTab === 'document' && (
+          <div className="border p-4 bg-white overflow-hidden">
+            <div className='document-form'>
+              <div className='flex justify-center'>
+                <img src={logo} alt="" className='h-20 w-20 ' />
+              </div>
+
+              <h2 className="text-center text-lg font-bold mb-4">Barangay Clearance</h2>
+              <p className="mb-4">This is to certify that <span className="font-bold">James Doe</span>,</p>
+              <p className="mb-4">a resident of Barangay XYZ, is a person of good moral character and has no pending legal issues.</p>
+              <p className="mb-4">This clearance is issued upon the request of the applicant for whatever purpose it may serve.</p>
+              <p className="mb-4">Issued this <span className="font-bold">{currentDate}</span>.</p>
+              <div className="text-center mt-10">
+                <p>____________________</p>
+                <p>Barangay Official</p>
+                <p>Barangay XYZ</p>
+              </div>
+            </div>
+            {/* Print Button */}
+            <div className="text-center mt-4">
+              <button 
+                onClick={handlePrint} 
+                className="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600"
+              >
+                Print Document
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Request Form Tab */}
+        {activeTab === 'form' && (
+          <div className="border p-4 bg-white overflow-hidden">
+            <div className='flex justify-center'>
+              <img src={logo} alt="" className='h-20 w-20 ' />
+            </div>
+            <h2 className="text-center text-lg font-bold mb-4">Barangay Clearance</h2>
+            <p className="mb-4">
+              This is to certify that {' '}
+              <span 
+                className="font-bold cursor-pointer" 
+                onClick={handleNameClick}
+              >
+                {isEditing ? (
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={handleNameChange}
+                    onBlur={handleBlur}
+                    className="border rounded p-1"
+                    autoFocus
+                  />
+                ) : (
+                  name
+                )}
+              </span>,
+            </p>
+            <p className="mb-4">a resident of Barangay XYZ, is a person of good moral character and has no pending legal issues.</p>
+            <p className="mb-4">This clearance is issued upon the request of the applicant for whatever purpose it may serve.</p>
+            <p className="mb-4">Issued this <span className="font-bold">{currentDate}</span>.</p>
+            <div className="text-center mt-10">
+              <p>____________________</p>
+              <p>Barangay Official</p>
+              <p>Barangay XYZ</p>
+            </div>
+            {/* Submit Request Button */}
+            <div className="text-center mt-4">
+              <button 
+                className="bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600"
+                onClick={() => alert('Request submitted!')} 
+              >
+                Submit Request
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default BarangayClearance;

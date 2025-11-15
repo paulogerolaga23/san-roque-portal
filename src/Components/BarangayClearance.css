@@ -1,0 +1,15 @@
+/* Hide everything except the document-form during print */
+@media print {
+    body * {
+      visibility: hidden;
+    }
+    .document-form, .document-form * {
+      visibility: visible;
+    }
+    .document-form {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  }
+  
